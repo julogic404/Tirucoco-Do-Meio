@@ -19,10 +19,8 @@ Nada por agora.
 - Nome da app em inglês: **Poop Outta Middle**.
 - Workflow `apk.yml`, que gera só o APK assinado, sem o AAB.
 - Ficheiros `LICENSE` (Apache 2.0), `README`, `CHANGELOG`, `CONTRIBUTING`, `SECURITY` e `CODE_OF_CONDUCT`.
-- Cabeçalho de licença Apache 2.0 e crédito a JuLogic 404 em todos os ficheiros de código, recursos e configuração aplicáveis.
 
 ### Alterado
-- Todo o código passou para português: classes, ficheiros, pacotes (`adaptadores`, `modelos`), layouts, drawables XML, animações, ids de views, chaves de textos, cores, dimensões, estilos, `res/xml`, fontes, funções e variáveis. A tabela completa está em `MAPEAMENTO.md`.
 - O idioma escolhido dentro da app passa a usar o mecanismo oficial do AppCompat e fica guardado entre execuções.
 
 ### Corrigido
