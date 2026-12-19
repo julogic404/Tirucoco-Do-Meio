@@ -1,0 +1,144 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  Copyright 2026 JuLogic 404
+
+  Licensed under the Apache License, Version 2.0 (the "License");
+  you may not use this file except in compliance with the License.
+  You may obtain a copy of the License at
+
+      http://www.apache.org/licenses/LICENSE-2.0
+
+  Unless required by applicable law or agreed to in writing, software
+  distributed under the License is distributed on an "AS IS" BASIS,
+  WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+  See the License for the specific language governing permissions and
+  limitations under the License.
+
+  Tirucocô do Meio · Poop Outta Middle
+  Criado por JuLogic 404 · https://github.com/julogic404
+-->
+<resources>
+    <string name="nome_app">Poop Outta Middle</string>
+    
+    <!-- Menu -->
+    <string name="jogar_contra_jogador">PLAY VS PLAYER</string>
+    <string name="jogar_contra_cpu">PLAY VS CPU</string>
+    <string name="personalizacao">Customization</string>
+    <string name="definicoes">Settings</string>
+    <string name="sobre">ABOUT</string>
+    <string name="conquistas">Achievements</string>
+    <string name="fechar">Close</string>
+    
+    <!-- Game -->
+    <string name="voltar">Back</string>
+    <string name="reiniciar">Restart</string>
+    <string name="placar">Scoreboard</string>
+    <string name="cpu_a_pensar">CPU thinking...</string>
+    <string name="jogador">Player</string>
+    <string name="cpu">CPU</string>
+    <string name="jogador1">Player 1</string>
+    <string name="jogador2">Player 2</string>
+    
+    <!-- Settings -->
+    <string name="efeitos_sonoros">Sound Effects</string>
+    <string name="musica_fundo">Background Music</string>
+    <string name="tema">Theme</string>
+    <string name="tema_claro">Light</string>
+    <string name="tema_escuro">Dark</string>
+    <string name="dificuldade_cpu">CPU Difficulty</string>
+    <string name="facil">Easy</string>
+    <string name="mestre">Master</string>
+    <string name="normal">Normal</string>
+    <string name="dificil">Hard</string>
+    <string name="idioma">Language</string>
+    
+    <!-- Settings -->
+    <string name="portugues">Português</string>
+    <string name="ingles">English</string>
+    
+    <!-- Customization -->
+    <string name="estilo_tabuleiro">Board Style</string>
+    <string name="estilos_peca">Piece Skins</string>
+    <string name="toque_selecionar_jogador">Tap to select (Player)</string>
+    <string name="segurar_selecionar_cpu">Hold to select (CPU)</string>
+    <string name="total_vitorias">Total Wins</string>
+    <string name="estilo_bloqueado">Unlock with %d wins!</string>
+    <string name="desbloqueado">Unlocked!</string>
+    <string name="selecionado_jogador">Player</string>
+    <string name="selecionado_cpu">CPU</string>
+    
+    <!-- About -->
+    <string name="sobre_programador">Poop Outta Middle</string>
+    <string name="sobre_texto_1">A game filled with nostalgic and fun experiences, created to revive a childhood classic — once played on the floor, now in the palm of your hand.</string>
+    <string name="nome_programador">JuLogic 404</string>
+    <string name="rodape">v1.0 | JuLogic 404</string>
+    
+    <!-- Victory/Defeat -->
+    <string name="venceu">You win!</string>
+    <string name="cpu_venceu">CPU wins!</string>
+    <string name="jogador1_venceu">Player 1 wins!</string>
+    <string name="jogador2_venceu">Player 2 wins!</string>
+    
+    <!-- Achievements -->
+    <string name="conquista_primeira_vitoria">First Victory</string>
+    <string name="conquista_primeira_vitoria_desc">Win your first match</string>
+    <string name="conquista_principiante">Beginner</string>
+    <string name="conquista_principiante_desc">Win 5 matches</string>
+    <string name="conquista_competidor">Competitor</string>
+    <string name="conquista_competidor_desc">Win 10 matches</string>
+    <string name="conquista_veterano">Veteran</string>
+    <string name="conquista_veterano_desc">Win 25 matches</string>
+    <string name="conquista_especialista">Expert</string>
+    <string name="conquista_especialista_desc">Win 50 matches</string>
+    <string name="conquista_mestre">Master</string>
+    <string name="conquista_mestre_desc">Win 100 matches</string>
+    <string name="conquista_lenda">Legend</string>
+    <string name="conquista_lenda_desc">Win 200 matches</string>
+    <string name="conquista_imortal">Immortal</string>
+    <string name="conquista_imortal_desc">Win 500 matches</string>
+    <string name="tabuleiro_bloqueado">Unlocks at level %d!</string>
+    <string name="estilo_1">Golden Knight</string>
+    <string name="estilo_2">Dark Knight</string>
+    <string name="estilo_3">Cyborg</string>
+    <string name="estilo_4">Cyber Pilot</string>
+    <string name="estilo_5">Orc</string>
+    <string name="estilo_6">Hooded</string>
+    <string name="estilo_7">Mummy</string>
+    <string name="estilo_8">Viking</string>
+    <string name="estilo_9">Samurai</string>
+    <string name="estilo_10">Pirate</string>
+    <string name="estilo_11">Ninja</string>
+    <string name="estilo_12">Wizard</string>
+    <string name="estilo_13">Pharaoh</string>
+    <string name="estilo_14">Blue Sentinel</string>
+    <string name="estilo_15">Ice Wolf</string>
+    <string name="estilo_16">Green Wraith</string>
+    <string name="estilo_17">Fire Master</string>
+    <string name="estilo_18">Purple Arcane</string>
+    <string name="estilo_19">Fire Anubis</string>
+    <string name="estilo_20">Legendary</string>
+    <string name="tabuleiro_1">Board 1</string>
+    <string name="fundo_1">Background 1</string>
+    <string name="tabuleiro_2">Board 2</string>
+    <string name="fundo_2">Background 2</string>
+    <string name="tabuleiro_3">Board 3</string>
+    <string name="fundo_3">Background 3</string>
+    <string name="tabuleiro_4">Board 4</string>
+    <string name="fundo_4">Background 4</string>
+    <string name="tabuleiro_5">Board 5</string>
+    <string name="fundo_5">Background 5</string>
+    <string name="tabuleiro_6">Board 6</string>
+    <string name="fundo_6">Background 6</string>
+    <string name="tabuleiro_7">Board 7</string>
+    <string name="fundo_7">Background 7</string>
+    <string name="tabuleiro_8">Board 8</string>
+    <string name="fundo_8">Background 8</string>
+    <string name="tabuleiro_9">Board 9</string>
+    <string name="fundo_9">Background 9</string>
+    <string name="tabuleiro_10">Board 10</string>
+    <string name="fundo_10">Background 10</string>
+    <string name="link_repositorio">Access repository</string>
+    <string name="como_jogar_titulo">How to play</string>
+    <string name="como_jogar_texto">Move your pieces, one turn at a time, until you line up all three.\nExamples: |   —   \\   /</string>
+    <string name="verificar_atualizacoes">Check for updates</string>
+</resources>

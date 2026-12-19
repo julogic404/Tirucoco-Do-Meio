@@ -1,0 +1,180 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  Copyright 2026 JuLogic 404
+
+  Licensed under the Apache License, Version 2.0 (the "License");
+  you may not use this file except in compliance with the License.
+  You may obtain a copy of the License at
+
+      http://www.apache.org/licenses/LICENSE-2.0
+
+  Unless required by applicable law or agreed to in writing, software
+  distributed under the License is distributed on an "AS IS" BASIS,
+  WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+  See the License for the specific language governing permissions and
+  limitations under the License.
+
+  Tirucocô do Meio · Poop Outta Middle
+  Criado por JuLogic 404 · https://github.com/julogic404
+-->
+<resources>
+    <string name="nome_app">Tirucocô do Meio</string>
+    
+    <!-- Menu -->
+    <string name="jogar_contra_jogador">JOGAR VS JOGADOR</string>
+    <string name="jogar_contra_cpu">JOGAR VS CPU</string>
+    <string name="personalizacao">Customização</string>
+    <string name="definicoes">Configurações</string>
+    <string name="sobre">SOBRE</string>
+    <string name="conquistas">Conquistas</string>
+    <string name="fechar">Fechar</string>
+    
+    <!-- Game -->
+    <string name="voltar">Voltar</string>
+    <string name="reiniciar">Reiniciar</string>
+    <string name="placar">Placar</string>
+    <string name="cpu_a_pensar">CPU pensando...</string>
+    <string name="jogador">Jogador</string>
+    <string name="cpu">CPU</string>
+    <string name="jogador1">Jogador 1</string>
+    <string name="jogador2">Jogador 2</string>
+    
+    <!-- Settings -->
+    <string name="efeitos_sonoros">Efeitos Sonoros</string>
+    <string name="musica_fundo">Música de Fundo</string>
+    <string name="tema">Tema</string>
+    <string name="tema_claro">Claro</string>
+    <string name="tema_escuro">Escuro</string>
+    <string name="dificuldade_cpu">Dificuldade da CPU</string>
+    <string name="facil">Fácil</string>
+    <string name="mestre">Mestre</string>
+    <string name="normal">Normal</string>
+    <string name="dificil">Difícil</string>
+    <string name="idioma">Idioma</string>
+    <string name="portugues">Português</string>
+    <string name="ingles">English</string>
+    
+    <!-- Customization -->
+    <string name="estilo_tabuleiro">Estilo do Tabuleiro</string>
+    <string name="estilos_peca">Skins das Peças</string>
+    <string name="toque_selecionar_jogador">Toque para selecionar (Jogador)</string>
+    <string name="segurar_selecionar_cpu">Segure para selecionar (CPU)</string>
+    <string name="total_vitorias">Vitórias Totais</string>
+    <string name="estilo_bloqueado">Desbloqueie com %d vitórias!</string>
+    <string name="desbloqueado">Desbloqueado!</string>
+    <string name="selecionado_jogador">Jogador</string>
+    <string name="selecionado_cpu">CPU</string>
+    
+    <!-- About -->
+    <string name="sobre_programador">Tirucocô do Meio</string>
+    <string name="sobre_texto_1">Um jogo com experiências nostálgicas e divertidas, criado para reviver um clássico da infância — antes no chão, agora na palma da sua mão.</string>
+    <string name="nome_programador">JuLogic 404</string>
+    <string name="rodape">v1.0 | JuLogic 404</string>
+    
+    <!-- Victory/Defeat -->
+    <string name="venceu">Você venceu!</string>
+    <string name="cpu_venceu">CPU venceu!</string>
+    <string name="jogador1_venceu">Jogador 1 venceu!</string>
+    <string name="jogador2_venceu">Jogador 2 venceu!</string>
+    
+    <!-- Achievements -->
+    <string name="conquista_primeira_vitoria">Primeira Vitória</string>
+    <string name="conquista_primeira_vitoria_desc">Vença sua primeira partida</string>
+    <string name="conquista_principiante">Iniciante</string>
+    <string name="conquista_principiante_desc">Vença 5 partidas</string>
+    <string name="conquista_competidor">Competidor</string>
+    <string name="conquista_competidor_desc">Vença 10 partidas</string>
+    <string name="conquista_veterano">Veterano</string>
+    <string name="conquista_veterano_desc">Vença 25 partidas</string>
+    <string name="conquista_especialista">Expert</string>
+    <string name="conquista_especialista_desc">Vença 50 partidas</string>
+    <string name="conquista_mestre">Mestre</string>
+    <string name="conquista_mestre_desc">Vença 100 partidas</string>
+    <string name="conquista_lenda">Lenda</string>
+    <string name="conquista_lenda_desc">Vença 200 partidas</string>
+    <string name="conquista_imortal">Imortal</string>
+    <string name="conquista_imortal_desc">Vença 500 partidas</string>
+    
+    <!-- Skins Names -->
+    <string name="estilo_ouro">Gold</string>
+    <string name="estilo_coroa">Crown</string>
+    <string name="estilo_cristal">Crystal</string>
+    <string name="estilo_fogo">Fire</string>
+    <string name="estilo_ciber">Cyber</string>
+    <string name="estilo_robo">Robot</string>
+    <string name="estilo_dragao">Dragão</string>
+    <string name="estilo_fenix">Phoenix</string>
+    <string name="estilo_lobo_gelo">Ice Wolf</string>
+    <string name="estilo_samurai">Samurai</string>
+    <string name="estilo_ninja">Ninja</string>
+    <string name="estilo_egito">Egypt</string>
+    <string name="estilo_viking">Viking</string>
+    <string name="estilo_pirata">Pirata</string>
+    <string name="estilo_mago">Mago</string>
+    <string name="estilo_cavaleiro">Knight</string>
+    <string name="estilo_espaco">Space</string>
+    <string name="estilo_gta">GTA</string>
+    <string name="estilo_freefire">Free Fire</string>
+    <string name="estilo_demonio">Demon</string>
+    <string name="estilo_alienigena">Alien</string>
+    <string name="estilo_orc">Orc</string>
+    <string name="estilo_serpente">Serpent</string>
+    <string name="estilo_caveira">Skull</string>
+    <string name="estilo_mumia">Mummy</string>
+    
+    <!-- Board Skins -->
+    <string name="tabuleiro_ciber">Cyber</string>
+    <string name="tabuleiro_medieval">Medieval</string>
+    <string name="tabuleiro_espaco">Space</string>
+    <string name="tabuleiro_lava">Lava</string>
+    <string name="tabuleiro_gelo">Ice</string>
+    <string name="tabuleiro_egito">Egypt</string>
+    <string name="tabuleiro_floresta">Forest</string>
+    <string name="tabuleiro_gotico">Gothic</string>
+    <string name="tabuleiro_bloqueado">Desbloqueie no nível %d!</string>
+    <string name="estilo_1">Cavaleiro Dourado</string>
+    <string name="estilo_2">Cavaleiro Sombrio</string>
+    <string name="estilo_3">Ciborgue</string>
+    <string name="estilo_4">Piloto Cyber</string>
+    <string name="estilo_5">Orc</string>
+    <string name="estilo_6">Encapuzado</string>
+    <string name="estilo_7">Múmia</string>
+    <string name="estilo_8">Viking</string>
+    <string name="estilo_9">Samurai</string>
+    <string name="estilo_10">Pirata</string>
+    <string name="estilo_11">Ninja</string>
+    <string name="estilo_12">Mago</string>
+    <string name="estilo_13">Faraó</string>
+    <string name="estilo_14">Sentinela Azul</string>
+    <string name="estilo_15">Lobo de Gelo</string>
+    <string name="estilo_16">Espectro Verde</string>
+    <string name="estilo_17">Mestre do Fogo</string>
+    <string name="estilo_18">Arcano Roxo</string>
+    <string name="estilo_19">Anúbis de Fogo</string>
+    <string name="estilo_20">Lendário</string>
+    <string name="tabuleiro_1">Tabuleiro 1</string>
+    <string name="fundo_1">Fundo 1</string>
+    <string name="tabuleiro_2">Tabuleiro 2</string>
+    <string name="fundo_2">Fundo 2</string>
+    <string name="tabuleiro_3">Tabuleiro 3</string>
+    <string name="fundo_3">Fundo 3</string>
+    <string name="tabuleiro_4">Tabuleiro 4</string>
+    <string name="fundo_4">Fundo 4</string>
+    <string name="tabuleiro_5">Tabuleiro 5</string>
+    <string name="fundo_5">Fundo 5</string>
+    <string name="tabuleiro_6">Tabuleiro 6</string>
+    <string name="fundo_6">Fundo 6</string>
+    <string name="tabuleiro_7">Tabuleiro 7</string>
+    <string name="fundo_7">Fundo 7</string>
+    <string name="tabuleiro_8">Tabuleiro 8</string>
+    <string name="fundo_8">Fundo 8</string>
+    <string name="tabuleiro_9">Tabuleiro 9</string>
+    <string name="fundo_9">Fundo 9</string>
+    <string name="tabuleiro_10">Tabuleiro 10</string>
+    <string name="fundo_10">Fundo 10</string>
+    <string name="link_repositorio">Acessar repositório</string>
+    <string name="url_github" translatable="false">https://github.com/julogic404</string>
+    <string name="como_jogar_titulo">Como jogar</string>
+    <string name="como_jogar_texto">Mova as peças, uma de cada vez, até conseguir alinhar as três.\nExemplos: |   —   \\   /</string>
+    <string name="verificar_atualizacoes">Verificar atualizações</string>
+</resources>

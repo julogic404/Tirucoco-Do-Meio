@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  Copyright 2026 JuLogic 404
+
+  Licensed under the Apache License, Version 2.0 (the "License");
+  you may not use this file except in compliance with the License.
+  You may obtain a copy of the License at
+
+      http://www.apache.org/licenses/LICENSE-2.0
+
+  Unless required by applicable law or agreed to in writing, software
+  distributed under the License is distributed on an "AS IS" BASIS,
+  WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+  See the License for the specific language governing permissions and
+  limitations under the License.
+
+  Tirucocô do Meio · Poop Outta Middle
+  Criado por JuLogic 404 · https://github.com/julogic404
+-->
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent" android:layout_height="match_parent" android:background="@color/sobreposicao_escura">
+    <LinearLayout android:layout_width="300dp" android:layout_height="wrap_content" android:layout_gravity="center" android:orientation="vertical"
+        android:gravity="center" android:background="@drawable/fundo_cartao" android:padding="28dp">
+        <FrameLayout android:id="@+id/contentorIcone" android:layout_width="96dp" android:layout_height="96dp" android:background="@drawable/fundo_circulo_primario">
+            <ImageView android:id="@+id/imgIconeVitoria" android:layout_width="60dp" android:layout_height="60dp" android:layout_gravity="center" android:src="@drawable/ic_coroa" />
+        </FrameLayout>
+        <TextView android:id="@+id/txtMensagemVitoria" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="18dp"
+            android:textColor="@color/primaria" android:textSize="26sp" android:textStyle="bold" android:textAlignment="center" />
+        <TextView android:id="@+id/txtExtraVitoria" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="12dp"
+            android:textColor="@color/texto_suave" android:textSize="14sp" android:textAlignment="center" android:visibility="gone" />
+    </LinearLayout>
+</FrameLayout>

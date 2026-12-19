@@ -1,0 +1,80 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  Copyright 2026 JuLogic 404
+
+  Licensed under the Apache License, Version 2.0 (the "License");
+  you may not use this file except in compliance with the License.
+  You may obtain a copy of the License at
+
+      http://www.apache.org/licenses/LICENSE-2.0
+
+  Unless required by applicable law or agreed to in writing, software
+  distributed under the License is distributed on an "AS IS" BASIS,
+  WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+  See the License for the specific language governing permissions and
+  limitations under the License.
+
+  Tirucocô do Meio · Poop Outta Middle
+  Criado por JuLogic 404 · https://github.com/julogic404
+-->
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent" android:layout_height="match_parent" android:background="@drawable/fundo_degrade">
+
+    <!-- ambiente do jogo: a imagem do tabuleiro escolhido ocupa o ecrã todo -->
+    <ImageView android:id="@+id/imgFundoTabuleiro" android:layout_width="match_parent" android:layout_height="match_parent" android:scaleType="centerCrop" />
+    <View android:layout_width="match_parent" android:layout_height="match_parent" android:background="@drawable/pelicula_jogo" />
+
+<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent" android:layout_height="match_parent"
+    android:fitsSystemWindows="true" android:padding="16dp">
+
+    <LinearLayout android:id="@+id/cabecalho" android:layout_width="match_parent" android:layout_height="wrap_content"
+        android:orientation="horizontal" android:gravity="center_vertical" app:layout_constraintTop_toTopOf="parent">
+        <LinearLayout android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:orientation="horizontal" android:gravity="center_vertical|start"
+            android:background="@drawable/fundo_cartao" android:padding="10dp">
+            <androidx.cardview.widget.CardView android:layout_width="52dp" android:layout_height="52dp" app:cardCornerRadius="26dp" app:cardElevation="0dp" app:cardBackgroundColor="@color/jogo_jogador">
+                <ImageView android:id="@+id/imgPecaJogador" android:layout_width="match_parent" android:layout_height="match_parent" android:padding="3dp" android:scaleType="centerCrop" />
+            </androidx.cardview.widget.CardView>
+            <TextView android:id="@+id/txtPontosJogador" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginStart="12dp" android:layout_marginEnd="0dp" android:text="0" android:textColor="@color/jogo_jogador" android:textSize="28sp" android:textStyle="bold" />
+        </LinearLayout>
+        <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginHorizontal="10dp"
+            android:text="VS" android:textColor="@color/texto_suave" android:textSize="13sp" android:textStyle="bold" />
+        <LinearLayout android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:orientation="horizontal" android:gravity="center_vertical|end"
+            android:background="@drawable/fundo_cartao" android:padding="10dp">
+            <TextView android:id="@+id/txtPontosCpu" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginStart="0dp" android:layout_marginEnd="12dp" android:text="0" android:textColor="@color/jogo_cpu" android:textSize="28sp" android:textStyle="bold" />
+            <FrameLayout android:id="@+id/contentorPecaCpu" android:layout_width="52dp" android:layout_height="52dp">
+            <androidx.cardview.widget.CardView android:layout_width="52dp" android:layout_height="52dp" app:cardCornerRadius="26dp" app:cardElevation="0dp" app:cardBackgroundColor="@color/jogo_cpu">
+                <ImageView android:id="@+id/imgPecaCpu" android:layout_width="match_parent" android:layout_height="match_parent" android:padding="3dp" android:scaleType="centerCrop" />
+            </androidx.cardview.widget.CardView>
+            <FrameLayout android:id="@+id/indicadorCpuAPensar" android:layout_width="match_parent" android:layout_height="match_parent" android:background="#99050B1A" android:visibility="gone">
+                <ProgressBar android:layout_width="24dp" android:layout_height="24dp" android:layout_gravity="center" android:indeterminateTint="@color/jogo_cpu" />
+            </FrameLayout>
+            </FrameLayout>
+        </LinearLayout>
+    </LinearLayout>
+
+    <TextView android:id="@+id/txtVez" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="16dp"
+        android:background="@drawable/pilula_vez" android:paddingHorizontal="22dp" android:paddingVertical="9dp"
+        android:textColor="@color/texto" android:textSize="15sp" android:textStyle="bold"
+        app:layout_constraintTop_toBottomOf="@id/cabecalho" app:layout_constraintStart_toStartOf="parent" app:layout_constraintEnd_toEndOf="parent" />
+
+    <com.julogic.tirucoco.VistaTabuleiro android:id="@+id/vistaTabuleiro" android:layout_width="0dp" android:layout_height="0dp" android:layout_marginVertical="8dp"
+        app:layout_constraintTop_toBottomOf="@id/txtVez" app:layout_constraintBottom_toTopOf="@id/barraInferior"
+        app:layout_constraintStart_toStartOf="parent" app:layout_constraintEnd_toEndOf="parent" />
+
+    <LinearLayout android:id="@+id/barraInferior" android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="horizontal"
+        android:gravity="center" app:layout_constraintBottom_toBottomOf="parent">
+        <ImageButton android:id="@+id/btnVoltar" android:layout_width="52dp" android:layout_height="52dp" android:background="@drawable/btn_contorno"
+            android:src="@drawable/ic_voltar" android:contentDescription="@string/voltar" app:tint="@color/texto" />
+        <ImageButton android:id="@+id/btnReiniciar" android:layout_width="52dp" android:layout_height="52dp" android:layout_marginStart="14dp" android:background="@drawable/btn_contorno"
+            android:src="@drawable/ic_reiniciar" android:contentDescription="@string/reiniciar" app:tint="@color/texto" />
+        <ImageButton android:id="@+id/btnPersonalizacaoJogo" android:layout_width="52dp" android:layout_height="52dp" android:layout_marginStart="14dp" android:background="@drawable/btn_contorno"
+            android:src="@drawable/ic_paleta" android:contentDescription="@string/personalizacao" app:tint="@color/texto" />
+        <ImageButton android:id="@+id/btnDefinicoesJogo" android:layout_width="52dp" android:layout_height="52dp" android:layout_marginStart="14dp" android:background="@drawable/btn_contorno"
+            android:src="@drawable/ic_definicoes" android:contentDescription="@string/definicoes" app:tint="@color/texto" />
+    </LinearLayout>
+</androidx.constraintlayout.widget.ConstraintLayout>
+
+</FrameLayout>

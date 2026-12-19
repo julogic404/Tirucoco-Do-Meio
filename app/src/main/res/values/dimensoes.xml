@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  Copyright 2026 JuLogic 404
+
+  Licensed under the Apache License, Version 2.0 (the "License");
+  you may not use this file except in compliance with the License.
+  You may obtain a copy of the License at
+
+      http://www.apache.org/licenses/LICENSE-2.0
+
+  Unless required by applicable law or agreed to in writing, software
+  distributed under the License is distributed on an "AS IS" BASIS,
+  WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+  See the License for the specific language governing permissions and
+  limitations under the License.
+
+  Tirucocô do Meio · Poop Outta Middle
+  Criado por JuLogic 404 · https://github.com/julogic404
+-->
+<resources>
+    <dimen name="espacamento_pequeno">8dp</dimen>
+    <dimen name="espacamento_medio">16dp</dimen>
+    <dimen name="espacamento_grande">24dp</dimen>
+    
+    <dimen name="margem_pequena">8dp</dimen>
+    <dimen name="margem_media">16dp</dimen>
+    <dimen name="margem_grande">24dp</dimen>
+    
+    <dimen name="raio_canto">12dp</dimen>
+    <dimen name="raio_canto_grande">16dp</dimen>
+    
+    <dimen name="tamanho_tabuleiro">320dp</dimen>
+    <dimen name="tamanho_peca">40dp</dimen>
+    <dimen name="tamanho_celula">96dp</dimen>
+    
+    <dimen name="texto_titulo">24sp</dimen>
+    <dimen name="texto_subtitulo">18sp</dimen>
+    <dimen name="texto_corpo">14sp</dimen>
+    <dimen name="texto_pequeno">12sp</dimen>
+    
+    <dimen name="tamanho_icone">24dp</dimen>
+    <dimen name="tamanho_icone_grande">48dp</dimen>
+    
+    <dimen name="tamanho_item_estilo">56dp</dimen>
+    <dimen name="tamanho_item_estilo_tabuleiro">72dp</dimen>
+</resources>
