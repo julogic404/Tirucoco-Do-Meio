@@ -1,7 +1,7 @@
 # Poop Outta Middle · Tirucocô do Meio
 
 > The classic street game of lining up three pieces: once scratched on the ground, now in the palm of your hand.
-
+<img width="1254" height="1254" alt="1001323367" src="https://github.com/user-attachments/assets/a0871472-01a7-4179-90db-82b190c1d2ab" />
 🇧🇷🇵🇹 [Leia em português](README.md)
 
 **Poop Outta Middle** (*Tirucocô do Meio* in Portuguese) is an Android board game written in Kotlin that brings back a childhood classic: each player has three pieces, and the first to line them up wins. Play against the computer, two players on the same phone, or two players on separate phones, no internet needed.
