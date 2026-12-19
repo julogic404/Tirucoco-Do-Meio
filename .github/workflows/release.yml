@@ -1,0 +1,176 @@
+# Copyright 2026 JuLogic 404
+#
+# Licensed under the Apache License, Version 2.0 (the "License");
+# you may not use this file except in compliance with the License.
+# You may obtain a copy of the License at
+#
+#     http://www.apache.org/licenses/LICENSE-2.0
+#
+# Unless required by applicable law or agreed to in writing, software
+# distributed under the License is distributed on an "AS IS" BASIS,
+# WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+# See the License for the specific language governing permissions and
+# limitations under the License.
+#
+# Tirucocô do Meio · Poop Outta Middle
+# Criado por JuLogic 404 · https://github.com/julogic404
+
+name: Release assinado
+
+# Gera APK + AAB assinados quando se cria uma tag (v1.2.0) ou ao correr manualmente.
+on:
+  push:
+    tags: ['v*']
+  workflow_dispatch:
+    inputs:
+      version:
+        description: 'Versão a publicar (X.Y.Z, ex.: 1.2.0)'
+        required: true
+
+permissions:
+  contents: write
+
+concurrency:
+  group: release-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  release:
+    name: Compilar e assinar
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    env:
+      KEYSTORE_BASE64: ${{ secrets.KEYSTORE_BASE64 }}
+      KEYSTORE_PASSWORD: ${{ secrets.KEYSTORE_PASSWORD }}
+      KEY_ALIAS: ${{ secrets.KEY_ALIAS }}
+      KEY_PASSWORD: ${{ secrets.KEY_PASSWORD }}
+      INPUT_VERSION: ${{ github.event.inputs.version }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Definir versão
+        id: ver
+        run: |
+          RAW="${INPUT_VERSION:-$GITHUB_REF_NAME}"; RAW="${RAW#v}"
+          if ! echo "$RAW" | grep -Eq '^[0-9]+\.[0-9]+\.[0-9]+$'; then
+            echo "Versão inválida: '$RAW'. Use o formato X.Y.Z (tag vX.Y.Z)."; exit 1
+          fi
+          IFS=. read -r MA MI PA <<< "$RAW"
+          echo "name=$RAW" >> "$GITHUB_OUTPUT"
+          echo "code=$((MA * 10000 + MI * 100 + PA))" >> "$GITHUB_OUTPUT"
+
+      - name: Verificar segredos de assinatura
+        run: |
+          for v in KEYSTORE_BASE64 KEYSTORE_PASSWORD KEY_ALIAS KEY_PASSWORD; do
+            if [ -z "${!v}" ]; then echo "Falta o segredo $v (Settings > Secrets and variables > Actions)."; exit 1; fi
+          done
+
+      - name: Localizar o projecto (gradlew)
+        run: |
+          GW=$(find . -maxdepth 4 -name gradlew -not -path './.git/*' | head -1)
+          if [ -z "$GW" ]; then echo "gradlew não encontrado."; exit 1; fi
+          echo "PROJECT_DIR=$(dirname "$GW")" >> "$GITHUB_ENV"
+
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+
+      - name: Preparar Android SDK
+        continue-on-error: true
+        run: |
+          SDKM="$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager"
+          set +o pipefail
+          yes | "$SDKM" --licenses > /dev/null 2>&1 || true
+          "$SDKM" "platforms;android-36" "build-tools;36.0.0" 2>&1 | tail -n 5 || true
+
+      - uses: gradle/actions/setup-gradle@v4
+
+      - name: Preparar keystore
+        run: |
+          echo "$KEYSTORE_BASE64" | base64 -d > "$RUNNER_TEMP/release.jks"
+          echo "KEYSTORE_PATH=$RUNNER_TEMP/release.jks" >> "$GITHUB_ENV"
+
+      - name: Compilar release (APK + AAB)
+        working-directory: ${{ env.PROJECT_DIR }}
+        run: |
+          set -o pipefail
+          { chmod +x gradlew && ./gradlew assembleRelease bundleRelease \
+              -PappVersionName=${{ steps.ver.outputs.name }} -PappVersionCode=${{ steps.ver.outputs.code }} --stacktrace; } 2>&1 | tee build.log
+
+      - name: Verificar assinatura
+        run: |
+          APK=$(ls "$PROJECT_DIR"/app/build/outputs/apk/release/*.apk | head -1)
+          APKSIGNER=$(ls "$ANDROID_HOME"/build-tools/*/apksigner | sort -V | tail -1)
+          "$APKSIGNER" verify --verbose --print-certs "$APK"
+          AAB=$(ls "$PROJECT_DIR"/app/build/outputs/bundle/release/*.aab | head -1)
+          jarsigner -verify "$AAB"
+
+      - name: Preparar ficheiros
+        run: |
+          V="${{ steps.ver.outputs.name }}"
+          mkdir -p dist private
+          cp "$PROJECT_DIR"/app/build/outputs/apk/release/*.apk "dist/Tirucoco-$V.apk"
+          cp "$PROJECT_DIR"/app/build/outputs/bundle/release/*.aab "dist/Tirucoco-$V.aab"
+          cp "$PROJECT_DIR"/app/build/outputs/mapping/release/mapping.txt private/mapping.txt
+          SHA=$(sha256sum "dist/Tirucoco-$V.apk" | cut -d' ' -f1)
+          echo "$SHA  Tirucoco-$V.apk" > "dist/Tirucoco-$V.apk.sha256"
+          cat > dist/tirucoco.json <<EOF
+          {
+            "version": "$V",
+            "changelog": "Escreva aqui as novidades.",
+            "force": false,
+            "min_supported": "1.0.0",
+            "apk_url": "https://github.com/${{ github.repository }}/releases/download/v$V/Tirucoco-$V.apk",
+            "sha256": "$SHA"
+          }
+          EOF
+          { echo "## Release $V"; echo; echo "SHA-256: \`$SHA\`"; echo; echo "JSON pronto em \`tirucoco.json\` (artefacto)."; } >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Guardar artefactos privados (mapping do R8)
+        uses: actions/upload-artifact@v4
+        with:
+          name: tirucoco-mapping-${{ steps.ver.outputs.name }}
+          path: private/mapping.txt
+          retention-days: 365
+
+      - name: Guardar artefactos de release
+        uses: actions/upload-artifact@v4
+        with:
+          name: tirucoco-release-${{ steps.ver.outputs.name }}
+          path: dist/
+          if-no-files-found: error
+
+      - name: Publicar no GitHub Releases
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: v${{ steps.ver.outputs.name }}
+          name: Tirucocô ${{ steps.ver.outputs.name }}
+          generate_release_notes: true
+          files: |
+            dist/*.apk
+            dist/*.aab
+            dist/*.sha256
+            dist/tirucoco.json
+
+      - name: Extrair erros
+        if: failure()
+        run: |
+          mkdir -p build-errors
+          LOG="${PROJECT_DIR:-.}/build.log"
+          if [ -f "$LOG" ]; then
+            cp "$LOG" build-errors/build-completo.log
+            grep -nE "^e: |error:|FAILED|What went wrong|Execution failed|AAPT|Unresolved reference|R8|Missing class" -A3 "$LOG" > build-errors/erros.txt || true
+            [ -s build-errors/erros.txt ] || tail -n 80 "$LOG" > build-errors/erros.txt
+          else
+            echo "Falhou antes do Gradle (versão, segredos, projecto ou SDK). Veja o log da execução." > build-errors/erros.txt
+          fi
+          { echo '## Erros do release'; echo '```'; head -c 60000 build-errors/erros.txt; echo '```'; } >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Enviar erros (artefacto separado)
+        if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: erros-release
+          path: build-errors/
+          if-no-files-found: ignore

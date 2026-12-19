@@ -1,0 +1,256 @@
+# Copyright 2026 JuLogic 404
+#
+# Licensed under the Apache License, Version 2.0 (the "License");
+# you may not use this file except in compliance with the License.
+# You may obtain a copy of the License at
+#
+#     http://www.apache.org/licenses/LICENSE-2.0
+#
+# Unless required by applicable law or agreed to in writing, software
+# distributed under the License is distributed on an "AS IS" BASIS,
+# WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+# See the License for the specific language governing permissions and
+# limitations under the License.
+#
+# Tirucocô do Meio · Poop Outta Middle
+# Criado por JuLogic 404 · https://github.com/julogic404
+
+name: Release APK (sem AAB)
+
+# Gera só o APK assinado (sem AAB), o SHA-256 e o tirucoco.json.
+# Corre apenas manualmente: aba Actions > "Release APK (sem AAB)" > Run workflow.
+# (Não escuta tags, para não competir com o release.yml, que já corre com v*.)
+#
+# Publicar no GitHub Releases:
+#   perguntar (padrão) = depois de compilar, o fluxo PARA e pede a sua aprovação (Review deployments).
+#                        Aprovar publica; Rejeitar não publica (o APK fica só nos artefactos).
+#   sim                = publica logo, sem perguntar.
+#   nao                = não publica (só artefactos).
+#
+# Configuração (uma vez): Settings > Environments > New environment > "publicar-release"
+#   > Required reviewers > adicione-se a si. Sem revisores o ambiente não pede nada e publica direto.
+on:
+  workflow_dispatch:
+    inputs:
+      version:
+        description: 'Versão (X.Y.Z, ex.: 1.0.1)'
+        required: true
+      publicar:
+        description: 'Publicar no GitHub Releases (tag vX.Y.Z)?'
+        type: choice
+        options:
+          - perguntar
+          - sim
+          - nao
+        default: perguntar
+
+permissions:
+  contents: write
+
+concurrency:
+  group: release-apk-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  apk:
+    name: Compilar e assinar APK
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    outputs:
+      versao: ${{ steps.ver.outputs.name }}
+    env:
+      KEYSTORE_BASE64: ${{ secrets.KEYSTORE_BASE64 }}
+      KEYSTORE_PASSWORD: ${{ secrets.KEYSTORE_PASSWORD }}
+      KEY_ALIAS: ${{ secrets.KEY_ALIAS }}
+      KEY_PASSWORD: ${{ secrets.KEY_PASSWORD }}
+      INPUT_VERSION: ${{ github.event.inputs.version }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Definir versão
+        id: ver
+        run: |
+          RAW="${INPUT_VERSION#v}"
+          if ! echo "$RAW" | grep -Eq '^[0-9]+\.[0-9]+\.[0-9]+$'; then
+            echo "Versão inválida: '$RAW'. Use o formato X.Y.Z."; exit 1
+          fi
+          IFS=. read -r MA MI PA <<< "$RAW"
+          echo "name=$RAW" >> "$GITHUB_OUTPUT"
+          echo "code=$((MA * 10000 + MI * 100 + PA))" >> "$GITHUB_OUTPUT"
+
+      - name: Verificar segredos de assinatura
+        run: |
+          for v in KEYSTORE_BASE64 KEYSTORE_PASSWORD KEY_ALIAS KEY_PASSWORD; do
+            if [ -z "${!v}" ]; then echo "Falta o segredo $v (Settings > Secrets and variables > Actions)."; exit 1; fi
+          done
+
+      - name: Localizar o projecto (gradlew)
+        run: |
+          GW=$(find . -maxdepth 4 -name gradlew -not -path './.git/*' | head -1)
+          if [ -z "$GW" ]; then echo "gradlew não encontrado."; exit 1; fi
+          echo "PROJECT_DIR=$(dirname "$GW")" >> "$GITHUB_ENV"
+
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+
+      - name: Preparar Android SDK
+        continue-on-error: true
+        run: |
+          SDKM="$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager"
+          set +o pipefail
+          yes | "$SDKM" --licenses > /dev/null 2>&1 || true
+          "$SDKM" "platforms;android-36" "build-tools;36.0.0" 2>&1 | tail -n 5 || true
+
+      - uses: gradle/actions/setup-gradle@v4
+
+      - name: Preparar keystore
+        run: |
+          echo "$KEYSTORE_BASE64" | base64 -d > "$RUNNER_TEMP/release.jks"
+          echo "KEYSTORE_PATH=$RUNNER_TEMP/release.jks" >> "$GITHUB_ENV"
+
+      - name: Compilar APK de release
+        working-directory: ${{ env.PROJECT_DIR }}
+        run: |
+          set -o pipefail
+          { chmod +x gradlew && ./gradlew assembleRelease \
+              -PappVersionName=${{ steps.ver.outputs.name }} -PappVersionCode=${{ steps.ver.outputs.code }} --stacktrace; } 2>&1 | tee build.log
+
+      - name: Verificar assinatura
+        run: |
+          APK=$(ls "$PROJECT_DIR"/app/build/outputs/apk/release/*.apk | head -1)
+          APKSIGNER=$(ls "$ANDROID_HOME"/build-tools/*/apksigner | sort -V | tail -1)
+          "$APKSIGNER" verify --verbose --print-certs "$APK"
+
+      - name: Preparar ficheiros
+        run: |
+          V="${{ steps.ver.outputs.name }}"
+          mkdir -p dist private
+          cp "$PROJECT_DIR"/app/build/outputs/apk/release/*.apk "dist/Tirucoco-$V.apk"
+          cp "$PROJECT_DIR"/app/build/outputs/mapping/release/mapping.txt private/mapping.txt
+          SHA=$(sha256sum "dist/Tirucoco-$V.apk" | cut -d' ' -f1)
+          echo "$SHA  Tirucoco-$V.apk" > "dist/Tirucoco-$V.apk.sha256"
+          cat > dist/tirucoco.json <<EOF
+          {
+            "version": "$V",
+            "changelog": "Escreva aqui as novidades.",
+            "force": false,
+            "min_supported": "1.0.0",
+            "apk_url": "https://github.com/${{ github.repository }}/releases/download/v$V/Tirucoco-$V.apk",
+            "sha256": "$SHA"
+          }
+          EOF
+          { echo "## APK $V"; echo; echo "SHA-256: \`$SHA\`"; echo; echo "JSON pronto em \`tirucoco.json\` (artefacto)."; } >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Guardar mapping do R8 (privado)
+        uses: actions/upload-artifact@v4
+        with:
+          name: tirucoco-mapping-${{ steps.ver.outputs.name }}
+          path: private/mapping.txt
+          retention-days: 365
+
+      - name: Guardar APK (artefacto)
+        uses: actions/upload-artifact@v4
+        with:
+          name: tirucoco-apk-${{ steps.ver.outputs.name }}
+          path: dist/
+          if-no-files-found: error
+
+      - name: Nota no resumo
+        run: |
+          case "${{ github.event.inputs.publicar }}" in
+            perguntar) echo "A aguardar a sua decisão: abra a execução e use **Review deployments** para publicar ou rejeitar." >> "$GITHUB_STEP_SUMMARY" ;;
+            sim)       echo "Publicação automática ligada." >> "$GITHUB_STEP_SUMMARY" ;;
+            *)         echo "Sem publicação. O APK está nos artefactos desta execução (o apk_url do tirucoco.json só funciona depois de publicar)." >> "$GITHUB_STEP_SUMMARY" ;;
+          esac
+
+      - name: Extrair erros
+        if: failure()
+        run: |
+          mkdir -p build-errors
+          LOG="${PROJECT_DIR:-.}/build.log"
+          if [ -f "$LOG" ]; then
+            cp "$LOG" build-errors/build-completo.log
+            grep -nE "^e: |error:|FAILED|What went wrong|Execution failed|AAPT|Unresolved reference|R8|Missing class" -A3 "$LOG" > build-errors/erros.txt || true
+            [ -s build-errors/erros.txt ] || tail -n 80 "$LOG" > build-errors/erros.txt
+          else
+            echo "Falhou antes do Gradle (versão, segredos, projecto ou SDK). Veja o log da execução." > build-errors/erros.txt
+          fi
+          { echo '## Erros do APK'; echo '```'; head -c 60000 build-errors/erros.txt; echo '```'; } >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Enviar erros (artefacto separado)
+        if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: erros-release-apk
+          path: build-errors/
+          if-no-files-found: ignore
+
+  publicar-com-pergunta:
+    name: Publicar no Releases (aguarda a sua aprovação)
+    needs: apk
+    if: ${{ github.event.inputs.publicar == 'perguntar' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    environment:
+      name: publicar-release
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Notas da release
+        id: notas
+        run: |
+          if [ -f RELEASE_NOTES.md ]; then echo "tem=true" >> "$GITHUB_OUTPUT"; else echo "tem=false" >> "$GITHUB_OUTPUT"; fi
+
+      - name: Obter o APK compilado
+        uses: actions/download-artifact@v4
+        with:
+          name: tirucoco-apk-${{ needs.apk.outputs.versao }}
+          path: dist
+
+      - name: Publicar no GitHub Releases
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: v${{ needs.apk.outputs.versao }}
+          target_commitish: ${{ github.sha }}
+          name: Tirucocô ${{ needs.apk.outputs.versao }}
+          body_path: ${{ steps.notas.outputs.tem == 'true' && 'RELEASE_NOTES.md' || '' }}
+          generate_release_notes: ${{ steps.notas.outputs.tem != 'true' }}
+          files: |
+            dist/*.apk
+            dist/*.sha256
+            dist/tirucoco.json
+
+  publicar-direto:
+    name: Publicar no Releases (sem perguntar)
+    needs: apk
+    if: ${{ github.event.inputs.publicar == 'sim' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Notas da release
+        id: notas
+        run: |
+          if [ -f RELEASE_NOTES.md ]; then echo "tem=true" >> "$GITHUB_OUTPUT"; else echo "tem=false" >> "$GITHUB_OUTPUT"; fi
+
+      - name: Obter o APK compilado
+        uses: actions/download-artifact@v4
+        with:
+          name: tirucoco-apk-${{ needs.apk.outputs.versao }}
+          path: dist
+
+      - name: Publicar no GitHub Releases
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: v${{ needs.apk.outputs.versao }}
+          target_commitish: ${{ github.sha }}
+          name: Tirucocô ${{ needs.apk.outputs.versao }}
+          body_path: ${{ steps.notas.outputs.tem == 'true' && 'RELEASE_NOTES.md' || '' }}
+          generate_release_notes: ${{ steps.notas.outputs.tem != 'true' }}
+          files: |
+            dist/*.apk
+            dist/*.sha256
+            dist/tirucoco.json
