@@ -17,10 +17,12 @@
 
 name: Release assinado
 
-# Gera APK + AAB assinados quando se cria uma tag (v1.2.0) ou ao correr manualmente.
+# Gera APK + AAB assinados, ao correr manualmente (Actions > Release assinado > Run workflow).
+# Já não corre ao criar uma tag: com o token pessoal do apk.yml a tag passaria a disparar este
+# workflow e publicava a mesma release duas vezes. Para voltar ao modo antigo, acrescente em "on:":
+#   push:
+#     tags: ['v*']
 on:
-  push:
-    tags: ['v*']
   workflow_dispatch:
     inputs:
       version:
@@ -110,18 +112,18 @@ jobs:
         run: |
           V="${{ steps.ver.outputs.name }}"
           mkdir -p dist private
-          cp "$PROJECT_DIR"/app/build/outputs/apk/release/*.apk "dist/Tirucoco-$V.apk"
-          cp "$PROJECT_DIR"/app/build/outputs/bundle/release/*.aab "dist/Tirucoco-$V.aab"
+          cp "$PROJECT_DIR"/app/build/outputs/apk/release/*.apk "dist/tirucoco-do-meio-$V.apk"
+          cp "$PROJECT_DIR"/app/build/outputs/bundle/release/*.aab "dist/tirucoco-do-meio-$V.aab"
           cp "$PROJECT_DIR"/app/build/outputs/mapping/release/mapping.txt private/mapping.txt
-          SHA=$(sha256sum "dist/Tirucoco-$V.apk" | cut -d' ' -f1)
-          echo "$SHA  Tirucoco-$V.apk" > "dist/Tirucoco-$V.apk.sha256"
+          SHA=$(sha256sum "dist/tirucoco-do-meio-$V.apk" | cut -d' ' -f1)
+          echo "$SHA  tirucoco-do-meio-$V.apk" > "dist/tirucoco-do-meio-$V.apk.sha256"
           cat > dist/tirucoco.json <<EOF
           {
             "version": "$V",
             "changelog": "Escreva aqui as novidades.",
             "force": false,
             "min_supported": "1.0.0",
-            "apk_url": "https://github.com/${{ github.repository }}/releases/download/v$V/Tirucoco-$V.apk",
+            "apk_url": "https://github.com/${{ github.repository }}/releases/download/v$V/tirucoco-do-meio-$V.apk",
             "sha256": "$SHA"
           }
           EOF
@@ -130,7 +132,7 @@ jobs:
       - name: Guardar artefactos privados (mapping do R8)
         uses: actions/upload-artifact@v4
         with:
-          name: tirucoco-mapping-${{ steps.ver.outputs.name }}
+          name: tirucoco-do-meio-mapping-${{ steps.ver.outputs.name }}
           path: private/mapping.txt
           retention-days: 365
 
@@ -144,8 +146,9 @@ jobs:
       - name: Publicar no GitHub Releases
         uses: softprops/action-gh-release@v2
         with:
+          token: ${{ secrets.PUBLICAR_TOKEN || github.token }}
           tag_name: v${{ steps.ver.outputs.name }}
-          name: Tirucocô ${{ steps.ver.outputs.name }}
+          name: Tirucocô do Meio ${{ steps.ver.outputs.name }}
           generate_release_notes: true
           files: |
             dist/*.apk

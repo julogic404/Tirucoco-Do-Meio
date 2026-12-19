@@ -27,6 +27,13 @@ name: Release APK (sem AAB)
 #   sim                = publica logo, sem perguntar.
 #   nao                = não publica (só artefactos).
 #
+# Autor da release (o seu utilizador em vez de "github-actions"):
+#   Crie um token em GitHub > Settings > Developer settings > Personal access tokens > Fine-grained tokens,
+#   com acesso só a este repositório e a permissão "Contents: Read and write". Depois, no repositório:
+#   Settings > Secrets and variables > Actions > New repository secret > nome PUBLICAR_TOKEN.
+#   Sem esse segredo, a release é publicada normalmente, mas aparece como "github-actions".
+#   Atenção: tags criadas com o seu token DISPARAM outros workflows (por isso o release.yml é só manual).
+#
 # Configuração (uma vez): Settings > Environments > New environment > "publicar-release"
 #   > Required reviewers > adicione-se a si. Sem revisores o ambiente não pede nada e publica direto.
 on:
@@ -127,17 +134,17 @@ jobs:
         run: |
           V="${{ steps.ver.outputs.name }}"
           mkdir -p dist private
-          cp "$PROJECT_DIR"/app/build/outputs/apk/release/*.apk "dist/Tirucoco-$V.apk"
+          cp "$PROJECT_DIR"/app/build/outputs/apk/release/*.apk "dist/tirucoco-do-meio-$V.apk"
           cp "$PROJECT_DIR"/app/build/outputs/mapping/release/mapping.txt private/mapping.txt
-          SHA=$(sha256sum "dist/Tirucoco-$V.apk" | cut -d' ' -f1)
-          echo "$SHA  Tirucoco-$V.apk" > "dist/Tirucoco-$V.apk.sha256"
+          SHA=$(sha256sum "dist/tirucoco-do-meio-$V.apk" | cut -d' ' -f1)
+          echo "$SHA  tirucoco-do-meio-$V.apk" > "dist/tirucoco-do-meio-$V.apk.sha256"
           cat > dist/tirucoco.json <<EOF
           {
             "version": "$V",
             "changelog": "Escreva aqui as novidades.",
             "force": false,
             "min_supported": "1.0.0",
-            "apk_url": "https://github.com/${{ github.repository }}/releases/download/v$V/Tirucoco-$V.apk",
+            "apk_url": "https://github.com/${{ github.repository }}/releases/download/v$V/tirucoco-do-meio-$V.apk",
             "sha256": "$SHA"
           }
           EOF
@@ -146,14 +153,14 @@ jobs:
       - name: Guardar mapping do R8 (privado)
         uses: actions/upload-artifact@v4
         with:
-          name: tirucoco-mapping-${{ steps.ver.outputs.name }}
+          name: tirucoco-do-meio-mapping-${{ steps.ver.outputs.name }}
           path: private/mapping.txt
           retention-days: 365
 
       - name: Guardar APK (artefacto)
         uses: actions/upload-artifact@v4
         with:
-          name: tirucoco-apk-${{ steps.ver.outputs.name }}
+          name: tirucoco-do-meio-apk-${{ steps.ver.outputs.name }}
           path: dist/
           if-no-files-found: error
 
@@ -206,15 +213,16 @@ jobs:
       - name: Obter o APK compilado
         uses: actions/download-artifact@v4
         with:
-          name: tirucoco-apk-${{ needs.apk.outputs.versao }}
+          name: tirucoco-do-meio-apk-${{ needs.apk.outputs.versao }}
           path: dist
 
       - name: Publicar no GitHub Releases
         uses: softprops/action-gh-release@v2
         with:
+          token: ${{ secrets.PUBLICAR_TOKEN || github.token }}
           tag_name: v${{ needs.apk.outputs.versao }}
           target_commitish: ${{ github.sha }}
-          name: Tirucocô ${{ needs.apk.outputs.versao }}
+          name: Tirucocô do Meio ${{ needs.apk.outputs.versao }}
           body_path: ${{ steps.notas.outputs.tem == 'true' && 'RELEASE_NOTES.md' || '' }}
           generate_release_notes: ${{ steps.notas.outputs.tem != 'true' }}
           files: |
@@ -239,15 +247,16 @@ jobs:
       - name: Obter o APK compilado
         uses: actions/download-artifact@v4
         with:
-          name: tirucoco-apk-${{ needs.apk.outputs.versao }}
+          name: tirucoco-do-meio-apk-${{ needs.apk.outputs.versao }}
           path: dist
 
       - name: Publicar no GitHub Releases
         uses: softprops/action-gh-release@v2
         with:
+          token: ${{ secrets.PUBLICAR_TOKEN || github.token }}
           tag_name: v${{ needs.apk.outputs.versao }}
           target_commitish: ${{ github.sha }}
-          name: Tirucocô ${{ needs.apk.outputs.versao }}
+          name: Tirucocô do Meio ${{ needs.apk.outputs.versao }}
           body_path: ${{ steps.notas.outputs.tem == 'true' && 'RELEASE_NOTES.md' || '' }}
           generate_release_notes: ${{ steps.notas.outputs.tem != 'true' }}
           files: |
