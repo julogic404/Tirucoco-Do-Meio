@@ -1,7 +1,7 @@
 # Tirucocô do Meio · Poop Outta Middle
 
 > O clássico jogo de rua de alinhar três peças, antes riscado no chão, agora na palma da mão.
-
+<img width="1254" height="1254" alt="1001323367" src="https://github.com/user-attachments/assets/a0871472-01a7-4179-90db-82b190c1d2ab" />
 **Tirucocô do Meio** (em inglês, **Poop Outta Middle**) é um jogo de tabuleiro para Android, feito em Kotlin, que recria um clássico da infância: cada jogador tem três peças e ganha quem as conseguir alinhar primeiro. Joga-se contra o computador, a dois no mesmo telemóvel ou a dois em telemóveis diferentes, sem precisar de internet.
 
 Feito por [JuLogic 404](https://github.com/julogic404).
